@@ -16,6 +16,7 @@ const Dashboard: React.FC = () => {
   const { user } = useAuth();
   const [search, setSearch] = useState('');
 
+  // Patient-specific dashboard content
   const recentConsultations = [
     { id: 1, doctor: 'Dr. Anita Desai', date: '24 Feb 2026', type: 'General Checkup', status: 'Completed' },
     { id: 2, doctor: 'Dr. Rajiv More', date: '10 Feb 2026', type: 'Fever & Cough', status: 'Completed' },
@@ -32,7 +33,7 @@ const Dashboard: React.FC = () => {
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-primary">Namaste, {user?.name || 'Guest'}!</h1>
-          <p className="text-muted-foreground">{t('welcome')}</p>
+          <p className="text-muted-foreground">{user?.village ? `${user.village} • ` : ''}{t('welcome')}</p>
         </div>
         <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-primary font-bold">
           {user?.name?.substring(0, 2).toUpperCase() || 'GS'}

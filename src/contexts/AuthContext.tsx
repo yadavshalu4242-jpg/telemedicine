@@ -1,17 +1,22 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+export type UserRole = 'patient' | 'doctor' | 'admin';
+
 interface User {
   id: string;
   name: string;
   phone: string;
-  village: string;
+  village?: string;
   healthId?: string;
+  role: UserRole;
+  specialization?: string; // For doctors
+  licenseNumber?: string; // For doctors
 }
 
 interface AuthContextType {
   user: User | null;
   login: (phone: string, password: string) => Promise<boolean>;
-  register: (name: string, phone: string, village: string, password: string) => Promise<boolean>;
+  register: (name: string, phone: string, password: string, role: UserRole, additionalData?: any) => Promise<boolean>;
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -29,7 +34,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const register = async (name: string, phone: string, village: string, password: string): Promise<boolean> => {
+  const register = async (
+    name: string, 
+    phone: string, 
+    password: string, 
+    role: UserRole,
+    additionalData?: any
+  ): Promise<boolean> => {
     try {
       // Mock registration - store in localStorage
       const users = JSON.parse(localStorage.getItem('graminseva_users') || '[]');
@@ -40,11 +51,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       const newUser: User = {
-        id: `USER${Date.now()}`,
+        id: `${role.toUpperCase()}${Date.now()}`,
         name,
         phone,
-        village,
-        healthId: `45-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`
+        role,
+        ...(role === 'patient' && {
+          village: additionalData?.village,
+          healthId: `45-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`
+        }),
+        ...(role === 'doctor' && {
+          specialization: additionalData?.specialization,
+          licenseNumber: `DOC-${Math.floor(10000 + Math.random() * 90000)}`
+        })
       };
 
       users.push({ ...newUser, password });

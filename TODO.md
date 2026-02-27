@@ -11,19 +11,24 @@
   - [x] Create Voice Input component
 - [x] Step 3: Page Implementation
   - [x] Onboarding Page (/)
-  - [x] Login Page (/login)
-  - [x] Register Page (/register)
-  - [x] Dashboard Page (/dashboard)
+  - [x] Login Page (/login) with role selection
+  - [x] Register Page (/register) with role-based fields
+  - [x] Patient Dashboard (/dashboard)
+  - [x] Doctor Dashboard (/dashboard)
+  - [x] Admin Dashboard (/dashboard)
   - [x] Voice Consult Page (/voice-consult)
   - [x] Symptom Checker Page (/symptom-checker)
   - [x] AR Diagnosis Page (/ar-diagnosis)
   - [x] Prescription Page (/prescription)
   - [x] Chatbot Page (/chatbot)
   - [x] Profile Page (/profile)
-- [x] Step 4: Authentication & Security
-  - [x] Auth Context with login/register/logout
+- [x] Step 4: Role-Based Authentication & Security
+  - [x] Auth Context with role management (patient, doctor, admin)
+  - [x] Role-based registration with conditional fields
+  - [x] Role-based login with visual role selection
   - [x] Protected Routes
-  - [x] User state management
+  - [x] Role-based dashboard routing
+  - [x] User state management with role-specific data
 - [x] Step 5: Special Features & Polish
   - [x] Mock ML Symptom Analysis (TensorFlow.js setup)
   - [x] QR Generation & Scanning
@@ -36,5 +41,7 @@
 - Voice-first UI elements.
 - Simulated offline-first behavior using LocalStorage/IndexedDB.
 - AR/WebXR will be simulated with a camera feed overlay for prototype purposes.
-- Authentication implemented with localStorage for mock backend.
+- Role-based authentication implemented with localStorage for mock backend.
+- Three user roles: Patient (access to all healthcare features), Doctor (consultation management), Admin (system management).
 - All routes protected except onboarding, login, and register.
+- Dashboard automatically routes to role-specific view.

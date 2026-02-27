@@ -3,8 +3,11 @@ import { lazy } from "react";
 import { Layout } from "@/components/layouts/Layout";
 import { Navigate } from "react-router-dom";
 import { ProtectedRoute } from "@/components/common/ProtectedRoute";
+import { RoleBasedRoute } from "@/components/common/RoleBasedRoute";
 
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const DoctorDashboard = lazy(() => import("@/pages/DoctorDashboard"));
+const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
 const Login = lazy(() => import("@/pages/Login"));
 const Register = lazy(() => import("@/pages/Register"));
@@ -32,9 +35,7 @@ export const routes: RouteConfig[] = [
     path: "/dashboard",
     element: (
       <ProtectedRoute>
-        <Layout>
-          <Dashboard />
-        </Layout>
+        <RoleBasedRoute />
       </ProtectedRoute>
     ),
   },

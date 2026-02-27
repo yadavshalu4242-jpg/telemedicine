@@ -5,15 +5,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Phone, Lock, AlertCircle, Mic, Eye, EyeOff } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
+import { Phone, Lock, AlertCircle, Mic, Eye, EyeOff, Heart, Stethoscope, UserCog } from 'lucide-react';
+import { useAuth, UserRole } from '@/contexts/AuthContext';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
+
+const roles = [
+  { value: 'patient' as UserRole, label: 'Patient', icon: Heart, color: 'text-blue-600 bg-blue-50 border-blue-200' },
+  { value: 'doctor' as UserRole, label: 'Doctor', icon: Stethoscope, color: 'text-green-600 bg-green-50 border-green-200' },
+  { value: 'admin' as UserRole, label: 'Admin', icon: UserCog, color: 'text-purple-600 bg-purple-50 border-purple-200' },
+];
 
 const Login: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
+  const [selectedRole, setSelectedRole] = useState<UserRole>('patient');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -35,7 +43,7 @@ const Login: React.FC = () => {
     setLoading(false);
 
     if (success) {
-      toast.success('Welcome back to GraminSeva!');
+      toast.success(`Welcome back, ${roles.find(r => r.value === selectedRole)?.label}!`);
       navigate('/dashboard');
     } else {
       setError('Invalid phone number or password');
@@ -72,9 +80,29 @@ const Login: React.FC = () => {
         <Card className="rounded-3xl border-none shadow-xl bg-card">
           <CardHeader>
             <CardTitle>Login to Your Account</CardTitle>
-            <CardDescription>Enter your phone number and password</CardDescription>
+            <CardDescription>Select your role and enter credentials</CardDescription>
           </CardHeader>
           <CardContent>
+            {/* Role Selection */}
+            <div className="grid grid-cols-3 gap-2 mb-6">
+              {roles.map((role) => (
+                <button
+                  key={role.value}
+                  type="button"
+                  onClick={() => setSelectedRole(role.value)}
+                  className={cn(
+                    "p-3 rounded-xl border-2 transition-all flex flex-col items-center gap-2",
+                    selectedRole === role.value 
+                      ? `${role.color} border-current shadow-md` 
+                      : "bg-muted/30 border-muted hover:border-muted-foreground/30"
+                  )}
+                >
+                  <role.icon className="w-6 h-6" />
+                  <span className="text-xs font-bold">{role.label}</span>
+                </button>
+              ))}
+            </div>
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="phone">Phone Number</Label>
@@ -137,7 +165,7 @@ const Login: React.FC = () => {
                 className="w-full h-12 rounded-xl text-lg font-bold"
                 disabled={loading}
               >
-                {loading ? 'Logging in...' : 'Login'}
+                {loading ? 'Logging in...' : `Login as ${roles.find(r => r.value === selectedRole)?.label}`}
               </Button>
             </form>
           </CardContent>

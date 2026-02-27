@@ -54,10 +54,16 @@ const Profile: React.FC = () => {
          </div>
          <div>
             <h1 className="text-2xl font-bold text-primary">{user?.name || 'Guest User'}</h1>
-            <p className="text-muted-foreground font-medium">Village: {user?.village || 'Not Set'}</p>
+            <p className="text-muted-foreground font-medium">
+              {user?.role === 'patient' && user?.village ? `Village: ${user.village}` : 
+               user?.role === 'doctor' && user?.specialization ? user.specialization :
+               user?.role === 'admin' ? 'System Administrator' : 'Not Set'}
+            </p>
          </div>
          <Badge className="bg-primary/10 text-primary border-primary/20 px-4 py-1.5 rounded-full text-sm font-bold">
-            Health ID: {user?.healthId || 'N/A'}
+            {user?.role === 'patient' && user?.healthId ? `Health ID: ${user.healthId}` :
+             user?.role === 'doctor' && user?.licenseNumber ? `License: ${user.licenseNumber}` :
+             user?.role === 'admin' ? 'Admin Access' : 'User'}
          </Badge>
       </header>
 
