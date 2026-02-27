@@ -67,8 +67,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       users.push({ ...newUser, password });
       localStorage.setItem('graminseva_users', JSON.stringify(users));
-      localStorage.setItem('graminseva_user', JSON.stringify(newUser));
-      setUser(newUser);
+      // Don't auto-login after registration
       return true;
     } catch (error) {
       console.error('Registration error:', error);

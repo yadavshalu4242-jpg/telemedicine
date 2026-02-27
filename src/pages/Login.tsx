@@ -40,12 +40,14 @@ const Login: React.FC = () => {
     }
 
     const success = await login(phone, password);
-    setLoading(false);
-
+    
     if (success) {
-      toast.success(`Welcome back, ${roles.find(r => r.value === selectedRole)?.label}!`);
+      setLoading(false);
+      const roleLabel = roles.find(r => r.value === selectedRole)?.label || 'User';
+      toast.success(`Welcome back!`);
       navigate('/dashboard');
     } else {
+      setLoading(false);
       setError('Invalid phone number or password');
       toast.error('Login failed. Please check your credentials.');
     }

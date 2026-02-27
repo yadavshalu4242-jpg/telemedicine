@@ -103,8 +103,9 @@ const Register: React.FC = () => {
     setLoading(false);
 
     if (success) {
-      toast.success(`Registration successful! Welcome ${selectedRole}`);
-      navigate('/dashboard');
+      toast.success(`Registration successful! Please login to continue.`);
+      // Redirect to login page after successful registration
+      navigate('/login');
     } else {
       setError('Phone number already registered');
       toast.error('Registration failed. Phone number may already exist.');

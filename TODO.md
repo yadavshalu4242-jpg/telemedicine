@@ -29,12 +29,18 @@
   - [x] Protected Routes
   - [x] Role-based dashboard routing
   - [x] User state management with role-specific data
+  - [x] Fixed authentication flow: Register → Login → Dashboard
 - [x] Step 5: Special Features & Polish
   - [x] Mock ML Symptom Analysis (TensorFlow.js setup)
   - [x] QR Generation & Scanning
   - [x] Mock AR Overlay with Three.js/WebXR
   - [x] Final UI/UX refinement for illiterate users (large icons, voice cues)
   - [x] Run npm run lint and fix issues
+
+## Authentication Flow
+1. **Registration**: User registers with role selection → Redirects to Login page
+2. **Login**: User logs in with credentials → Redirects to role-specific Dashboard
+3. **Dashboard**: Automatic routing based on user role (Patient/Doctor/Admin)
 
 ## Notes
 - "Rural green" theme focus.
@@ -45,3 +51,4 @@
 - Three user roles: Patient (access to all healthcare features), Doctor (consultation management), Admin (system management).
 - All routes protected except onboarding, login, and register.
 - Dashboard automatically routes to role-specific view.
+- Registration does NOT auto-login - users must login after registration.
