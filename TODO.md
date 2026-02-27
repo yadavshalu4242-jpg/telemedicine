@@ -11,6 +11,8 @@
   - [x] Create Voice Input component
 - [x] Step 3: Page Implementation
   - [x] Onboarding Page (/)
+  - [x] Login Page (/login)
+  - [x] Register Page (/register)
   - [x] Dashboard Page (/dashboard)
   - [x] Voice Consult Page (/voice-consult)
   - [x] Symptom Checker Page (/symptom-checker)
@@ -18,7 +20,11 @@
   - [x] Prescription Page (/prescription)
   - [x] Chatbot Page (/chatbot)
   - [x] Profile Page (/profile)
-- [x] Step 4: Special Features & Polish
+- [x] Step 4: Authentication & Security
+  - [x] Auth Context with login/register/logout
+  - [x] Protected Routes
+  - [x] User state management
+- [x] Step 5: Special Features & Polish
   - [x] Mock ML Symptom Analysis (TensorFlow.js setup)
   - [x] QR Generation & Scanning
   - [x] Mock AR Overlay with Three.js/WebXR
@@ -30,3 +36,5 @@
 - Voice-first UI elements.
 - Simulated offline-first behavior using LocalStorage/IndexedDB.
 - AR/WebXR will be simulated with a camera feed overlay for prototype purposes.
+- Authentication implemented with localStorage for mock backend.
+- All routes protected except onboarding, login, and register.

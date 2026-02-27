@@ -15,42 +15,50 @@ A web-based telemedicine application prototype designed for rural healthcare acc
 
 ## 2. Core Features
 
-### 2.1 Voice Consult
+### 2.1 Registration and Login
+- User registration with phone number
+- OTP-based authentication
+- Firebase Authentication integration
+- Profile creation with basic information
+- Login page with phone number input
+- Password reset functionality
+
+### 2.2 Voice Consult
 - Real-time Hindi/Marathi voice calls
 - Web Speech API for live transcription
 - Mock WebRTC call functionality
 - Chatbot fallback when call unavailable
 
-### 2.2 Offline Symptoms Checker
+### 2.3 Offline Symptoms Checker
 - Service Worker + IndexedDB for offline functionality
 - ML-based symptom analysis for fever, malaria, dengue
 - Local data sync when connection restored
 - Voice and form input options
 
-### 2.3 QR-Based e-Prescription
+### 2.4 QR-Based e-Prescription
 - QR code generation using qrcode.js
 - QR code scanner functionality
 - Google Maps API integration for nearest pharmacy location
 - WhatsApp Web sharing capability
 
-### 2.4 AR Self-Diagnosis
+### 2.5 AR Self-Diagnosis
 - WebXR/JSAR.co.uk for camera-based guidance
 - Wound and ulcer visual assessment
 - AR overlay instructions (point at wound)
 - Severity heatmap visualization
 
-### 2.5 Low Bandwidth Mode
+### 2.6 Low Bandwidth Mode
 - PWA with offline-first architecture
 - Image optimization (80% compression toggle)
 - Lazy loading implementation
 - Animation removal in low-bandwidth mode
 
-### 2.6 Multi-Language Support
+### 2.7 Multi-Language Support
 - i18next integration for Hindi, Marathi, English
 - Voice-based language detection
 - Speech recognition for local dialects
 
-### 2.7 Doc Chatbot
+### 2.8 Doc Chatbot
 - WebSocket connection
 - OpenAI/Groq API integration
 - Local dialect triage support
@@ -61,60 +69,74 @@ A web-based telemedicine application prototype designed for rural healthcare acc
 
 ### 3.1 User Journey
 1. Splash screen
-2. Voice language selection (Hindi/Marathi/English)
-3. Dashboard with voice symptom search bar and outbreak alerts
-4. Feature access:
+2. Registration/Login page
+3. Voice language selection (Hindi/Marathi/English)
+4. Dashboard with voice symptom search bar and outbreak alerts
+5. Feature access:
    - Voice Consult: Mic activation → live transcription → call/chatbot
    - Offline Checker: Symptom input → ML prediction → IndexedDB storage
    - AR Diagnosis: Camera permission → WebXR overlay → severity assessment
    - Post-consult: QR prescription generation → scan/share
-5. Low-bandwidth mode toggle available throughout
-6. Chatbot accessible via fixed sidebar
+6. Low-bandwidth mode toggle available throughout
+7. Chatbot accessible via fixed sidebar
 
 ## 4. Pages and Screens
 
-### 4.1 Page Structure (8 key pages)
+### 4.1 Page Structure (10 key pages)
 
-#### 4.1.1 / (Onboarding)
+#### 4.1.1 /register
+- Phone number input
+- OTP verification
+- Basic profile information form
+- Language preference selection
+
+#### 4.1.2 /login
+- Phone number input
+- OTP verification
+- Password reset option
+- Remember me functionality
+
+#### 4.1.3 / (Onboarding)
 - Features carousel
 - Permissions request (camera, microphone, location)
 
-#### 4.1.2 /dashboard
+#### 4.1.4 /dashboard
 - Voice search bar
 - Recent consultations list
 - Weather and outbreak alerts
 
-#### 4.1.3 /voice-consult
+#### 4.1.5 /voice-consult
 - Microphone recording interface
 - Live transcript display
 - Call button
 - Chatbot fallback option
 
-#### 4.1.4 /symptom-checker
+#### 4.1.6 /symptom-checker
 - Offline symptom input form
 - Voice input option
 - ML analysis results with pie chart visualization
 
-#### 4.1.5 /ar-diagnosis
+#### 4.1.7 /ar-diagnosis
 - WebXR camera view
 - AR overlay guidance
 - Severity heatmap display
 
-#### 4.1.6 /prescription
+#### 4.1.8 /prescription
 - QR code generator
 - QR code scanner
 - Pharmacy location map (Google Maps API)
 - WhatsApp sharing option
 
-#### 4.1.7 /chatbot
+#### 4.1.9 /chatbot
 - Chat UI with voice bubbles
 - Voice and text input
 - Local dialect support
 
-#### 4.1.8 /profile
+#### 4.1.10 /profile
 - Language toggle (Hindi/Marathi/English)
 - Bandwidth mode settings
 - Mock ABDM integration
+- User information display
 
 ## 5. Technical Architecture
 
@@ -124,18 +146,22 @@ graminseva/
 ├── app/                 # Next.js 14 app router
 │   ├── layout.tsx
 │   ├── page.tsx         # Dashboard
+│   ├── register/page.tsx
+│   ├── login/page.tsx
 │   ├── voice-consult/page.tsx
 │   ├── symptom-checker/page.tsx
 │   ├── ar-diagnosis/page.tsx
 │   ├── chatbot/page.tsx
 │   └── globals.css      # Tailwind + custom
 ├── components/          # Reusable UI
+│   ├── AuthForm.tsx
 │   ├── VoiceRecorder.tsx
 │   ├── SymptomChecker.tsx
 │   ├── ARViewer.tsx
 │   ├── QRGenerator.tsx
 │   └── ChatbotUI.tsx
 ├── lib/                 # Utils
+│   ├── auth.js          # Firebase Auth
 │   ├── tensorflow.js    # Offline ML models
 │   ├── speech.js        # Web Speech API
 │   └── i18n.js          # Multi-lang
@@ -211,5 +237,18 @@ graminseva/
 ### 8.3 Privacy and Security
 - Camera and microphone permissions handling
 - Local data storage with IndexedDB
-- Firebase authentication
+- Firebase authentication with OTP verification
 - ABDM (Ayushman Bharat Digital Mission) mock integration
+- Secure user data handling
+
+## 9. Feature Implementation Requirements
+
+All features listed in Section 2 (Core Features) must be fully functional:
+- Registration and Login system with OTP verification
+- Voice Consult with real-time transcription and call functionality
+- Offline Symptoms Checker with ML-based analysis
+- QR-Based e-Prescription with generation and scanning
+- AR Self-Diagnosis with camera-based guidance
+- Low Bandwidth Mode with optimization features
+- Multi-Language Support across all interfaces
+- Doc Chatbot with voice and text capabilities

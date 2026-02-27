@@ -41,7 +41,7 @@ const Onboarding: React.FC = () => {
   };
 
   const handleStart = () => {
-    navigate('/dashboard');
+    navigate('/login');
   };
 
   return (

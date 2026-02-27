@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Mic, Search, AlertTriangle, CloudSun, Calendar, User, ArrowRight, Activity, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useBandwidth } from '@/contexts/BandwidthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const Dashboard: React.FC = () => {
   const { t } = useTranslation();
   const { isLowBandwidth } = useBandwidth();
+  const { user } = useAuth();
   const [search, setSearch] = useState('');
 
   const recentConsultations = [
@@ -29,11 +31,11 @@ const Dashboard: React.FC = () => {
       {/* Header */}
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-primary">Namaste, Ramesh Rao!</h1>
+          <h1 className="text-2xl font-bold text-primary">Namaste, {user?.name || 'Guest'}!</h1>
           <p className="text-muted-foreground">{t('welcome')}</p>
         </div>
         <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-primary font-bold">
-          RR
+          {user?.name?.substring(0, 2).toUpperCase() || 'GS'}
         </div>
       </header>
 

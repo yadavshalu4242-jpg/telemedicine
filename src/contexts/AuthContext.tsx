@@ -1,116 +1,95 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { supabase } from '@/db/supabase';
-import type { User } from '@supabase/supabase-js';
-import type { Profile } from '@/types/types';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export async function getProfile(userId: string): Promise<Profile | null> {
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', userId)
-    .maybeSingle();
-
-  if (error) {
-    console.error('获取用户信息失败:', error);
-    return null;
-  }
-  return data;
+interface User {
+  id: string;
+  name: string;
+  phone: string;
+  village: string;
+  healthId?: string;
 }
+
 interface AuthContextType {
   user: User | null;
-  profile: Profile | null;
-  loading: boolean;
-  signInWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;
-  signUpWithUsername: (username: string, password: string) => Promise<{ error: Error | null }>;
-  signOut: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
+  login: (phone: string, password: string) => Promise<boolean>;
+  register: (name: string, phone: string, village: string, password: string) => Promise<boolean>;
+  logout: () => void;
+  isAuthenticated: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const refreshProfile = async () => {
-    if (!user) {
-      setProfile(null);
-      return;
-    }
-
-    const profileData = await getProfile(user.id);
-    setProfile(profileData);
-  };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        getProfile(session.user.id).then(setProfile);
-      }
-      setLoading(false);
-    });
-    // In this function, do NOT use any await calls. Use `.then()` instead to avoid deadlocks.
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        getProfile(session.user.id).then(setProfile);
-      } else {
-        setProfile(null);
-      }
-    });
-
-    return () => subscription.unsubscribe();
+    // Check if user is already logged in
+    const storedUser = localStorage.getItem('graminseva_user');
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
   }, []);
 
-  const signInWithUsername = async (username: string, password: string) => {
+  const register = async (name: string, phone: string, village: string, password: string): Promise<boolean> => {
     try {
-      const email = `${username}@miaoda.com`;
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      // Mock registration - store in localStorage
+      const users = JSON.parse(localStorage.getItem('graminseva_users') || '[]');
+      
+      // Check if phone already exists
+      if (users.find((u: any) => u.phone === phone)) {
+        return false;
+      }
 
-      if (error) throw error;
-      return { error: null };
+      const newUser: User = {
+        id: `USER${Date.now()}`,
+        name,
+        phone,
+        village,
+        healthId: `45-${Math.floor(1000 + Math.random() * 9000)}-${Math.floor(1000 + Math.random() * 9000)}`
+      };
+
+      users.push({ ...newUser, password });
+      localStorage.setItem('graminseva_users', JSON.stringify(users));
+      localStorage.setItem('graminseva_user', JSON.stringify(newUser));
+      setUser(newUser);
+      return true;
     } catch (error) {
-      return { error: error as Error };
+      console.error('Registration error:', error);
+      return false;
     }
   };
 
-  const signUpWithUsername = async (username: string, password: string) => {
+  const login = async (phone: string, password: string): Promise<boolean> => {
     try {
-      const email = `${username}@miaoda.com`;
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-      });
-
-      if (error) throw error;
-      return { error: null };
+      const users = JSON.parse(localStorage.getItem('graminseva_users') || '[]');
+      const foundUser = users.find((u: any) => u.phone === phone && u.password === password);
+      
+      if (foundUser) {
+        const { password: _, ...userWithoutPassword } = foundUser;
+        localStorage.setItem('graminseva_user', JSON.stringify(userWithoutPassword));
+        setUser(userWithoutPassword);
+        return true;
+      }
+      return false;
     } catch (error) {
-      return { error: error as Error };
+      console.error('Login error:', error);
+      return false;
     }
   };
 
-  const signOut = async () => {
-    await supabase.auth.signOut();
+  const logout = () => {
+    localStorage.removeItem('graminseva_user');
     setUser(null);
-    setProfile(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, profile, loading, signInWithUsername, signUpWithUsername, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, login, register, logout, isAuthenticated: !!user }}>
       {children}
     </AuthContext.Provider>
   );
-}
+};
 
-export function useAuth() {
+export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
-}
+};

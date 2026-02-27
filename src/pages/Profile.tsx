@@ -7,11 +7,16 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { User, Languages, Zap, ShieldCheck, LogOut, Settings, CreditCard, Bell, ChevronRight, Activity, MapPin, Phone, HelpCircle, FileText, Globe } from 'lucide-react';
 import { useBandwidth } from '@/contexts/BandwidthContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 
 const Profile: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { isLowBandwidth, toggleBandwidth } = useBandwidth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const languages = [
     { code: 'en', label: 'English' },
@@ -21,6 +26,12 @@ const Profile: React.FC = () => {
 
   const changeLanguage = (code: string) => {
     i18n.changeLanguage(code);
+  };
+
+  const handleLogout = () => {
+    logout();
+    toast.success('Logged out successfully');
+    navigate('/login');
   };
 
   const menuItems = [
@@ -35,18 +46,18 @@ const Profile: React.FC = () => {
       <header className="flex flex-col gap-4 text-center items-center">
          <div className="relative">
             <div className="w-24 h-24 rounded-full bg-secondary border-4 border-primary/20 flex items-center justify-center text-primary font-bold text-4xl shadow-xl">
-               RR
+               {user?.name?.substring(0, 2).toUpperCase() || 'GS'}
             </div>
             <div className="absolute bottom-0 right-0 p-1.5 bg-primary rounded-full text-primary-foreground shadow-lg border-2 border-white">
                <ShieldCheck className="w-4 h-4" />
             </div>
          </div>
          <div>
-            <h1 className="text-2xl font-bold text-primary">Ramesh Rao</h1>
-            <p className="text-muted-foreground font-medium">Village: Malegaon, Maharashtra</p>
+            <h1 className="text-2xl font-bold text-primary">{user?.name || 'Guest User'}</h1>
+            <p className="text-muted-foreground font-medium">Village: {user?.village || 'Not Set'}</p>
          </div>
          <Badge className="bg-primary/10 text-primary border-primary/20 px-4 py-1.5 rounded-full text-sm font-bold">
-            Health ID: 45-9876-1234
+            Health ID: {user?.healthId || 'N/A'}
          </Badge>
       </header>
 
@@ -116,7 +127,7 @@ const Profile: React.FC = () => {
          </CardContent>
       </Card>
 
-      <Button variant="ghost" className="w-full h-14 rounded-2xl text-red-500 font-bold gap-2 hover:bg-red-50 hover:text-red-600 mb-4 transition-colors">
+      <Button variant="ghost" className="w-full h-14 rounded-2xl text-red-500 font-bold gap-2 hover:bg-red-50 hover:text-red-600 mb-4 transition-colors" onClick={handleLogout}>
          <LogOut className="h-5 w-5" />
          Logout from Account
       </Button>

@@ -2,9 +2,12 @@ import { RouteConfig } from "./types/types";
 import { lazy } from "react";
 import { Layout } from "@/components/layouts/Layout";
 import { Navigate } from "react-router-dom";
+import { ProtectedRoute } from "@/components/common/ProtectedRoute";
 
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
+const Login = lazy(() => import("@/pages/Login"));
+const Register = lazy(() => import("@/pages/Register"));
 const VoiceConsult = lazy(() => import("@/pages/VoiceConsult"));
 const SymptomChecker = lazy(() => import("@/pages/SymptomChecker"));
 const ARDiagnosis = lazy(() => import("@/pages/ARDiagnosis"));
@@ -18,59 +21,81 @@ export const routes: RouteConfig[] = [
     element: <Onboarding />,
   },
   {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/register",
+    element: <Register />,
+  },
+  {
     path: "/dashboard",
     element: (
-      <Layout>
-        <Dashboard />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <Dashboard />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/voice-consult",
     element: (
-      <Layout>
-        <VoiceConsult />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <VoiceConsult />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/symptom-checker",
     element: (
-      <Layout>
-        <SymptomChecker />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <SymptomChecker />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/ar-diagnosis",
     element: (
-      <Layout>
-        <ARDiagnosis />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <ARDiagnosis />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/prescription",
     element: (
-      <Layout>
-        <Prescription />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <Prescription />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/chatbot",
     element: (
-      <Layout>
-        <Chatbot />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <Chatbot />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
     path: "/profile",
     element: (
-      <Layout>
-        <Profile />
-      </Layout>
+      <ProtectedRoute>
+        <Layout>
+          <Profile />
+        </Layout>
+      </ProtectedRoute>
     ),
   },
   {
